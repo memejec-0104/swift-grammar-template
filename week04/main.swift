@@ -79,3 +79,100 @@ struct Book {
 }
 let book = (Book(title: "Swift入門", pages: 320))
 print("\(book.title)は\(book.pages)ページです") // Swift入門は320ページ
+
+// ここから今回分
+
+// 先に scoreOf[]を用意しておく
+let scoreOf: [String: Int] = [
+        "山田一郎": 91,
+        // 以下4人分は省略しても動く
+]
+
+func describe(name: String) -> String {
+    guard let score = scoreOf[name] else {
+        return "\(name)は名簿がありません"
+    }
+    return "\(name)は \(score)点です"
+}
+print(describe(name: "山田一郎")) // 山田一郎は 91点です
+
+// 見ないで書く
+struct Student1 {
+    var name: String
+    var score: Int
+}
+let taro1 = Student1(name: "電子太郎", score: 82)
+print("\(taro1.name)は \(taro1.score)点です") // 電子太郎は 82点です
+
+// STEP1: 構造体から
+var jiro = Student(name: "電子太郎", score: 58)
+jiro.score = 72
+print(jiro.score) // 72
+
+class Card {
+    var name: String
+    var score: Int
+    init(name: String, score: Int) {
+        self.name = name
+        self.score = score
+    }
+}
+let card = Card(name: "電子太郎", score: 82)
+print("\(card.name)は \(card.score) 点です")   // 電子太郎は 82 点です
+
+// STEP2:
+let before = Student(name: "電子花子", score: 55)
+var after = before
+after.score = 75
+print(before.score)
+print(after.score)
+
+// 練習1
+struct Drink {
+    var name: String
+    var price: Int
+}
+var tea = Drink(name: "お茶", price: 150)
+tea.price = 120
+print(tea.price) // 120
+
+// 練習2
+let coffee = Drink(name: "コーヒー", price: 200)
+var iceCoffee = coffee
+iceCoffee.name = "アイスコーヒー"
+print(coffee.name)   // コーヒー
+print(iceCoffee.name)   // アイスコーヒー
+
+// STEP3: （classを学習）
+class Card1 {
+    var name: String
+    var score: Int
+    init(name: String, score: Int) {
+        self.name = name
+        self.score = score
+    }
+}
+
+// STEP4: （今日の着地点）
+let card2 = Card(name: "電子太郎", score: 82)
+print("\(card2.name)は \(card2.score)点です") // 電子太郎は 82点です
+
+//STEP5:
+let sameCard = card
+sameCard.score = 90
+print(card.score) // 90
+
+// 練習 Part2
+// 練習3:
+class Room {
+    var name: String
+    var seats: Int
+    init(name: String, seats: Int) {
+        self.name = name
+        self.seats = seats
+    }
+}
+let room = Room(name: "301号室", seats: 40)
+let sameRoom = room
+sameRoom.seats = 42
+print(room.seats) // 42
